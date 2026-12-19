@@ -9,21 +9,63 @@ const { selectRecordingFormat } = require("../recording/codec");
 const { createLiveTranscript } = require("../recording/vadStream");
 const { createUpdates } = require("../Windows/updates");
 
-test("a downloaded Windows update waits for one approved restart after recording", async () => {
-  const updater = new EventEmitter();
-  let restarts = 0;
-  updater.quitAndInstall = () => restarts++;
-  updater.checkForUpdates = () => updater.emit("checking-for-update");
-  const updates = createUpdates(updater, () => {});
-  updater.emit("update-downloaded", { version: "1.0.1" });
+const { generateKeyPairSync, sign } = require("node:crypto");
+const { releaseInfo, installerHash } = require("../Windows/release");
 
+// Use a fresh test key and this file as a small stand-in installer.
+async function updateFixture() {
+  const { publicKey, privateKey } = generateKeyPairSync("ed25519");
+  const info = releaseInfo("1.0.1", await installerHash(__filename), "Release notes");
+  const signature = sign(null, Buffer.from(JSON.stringify(info)), privateKey).toString("base64");
+  const updateInfo = { ...info, signature, tag: "v1.0.1" };
+  const updater = Object.assign(new EventEmitter(), {
+    installerPath: __filename,
+    checkForUpdates: async () => ({ isUpdateAvailable: true, updateInfo }),
+    downloadUpdate: async () => { updater.downloads++; },
+    quitAndInstall: () => { updater.restarts++; },
+    downloads: 0, restarts: 0
+  });
+  return { updater, updateInfo, updates: createUpdates(updater, () => {}, publicKey) };
+}
+
+test("only publisher-approved Windows updates can download or restart", async () => {
+  const { updater, updateInfo, updates } = await updateFixture();
+  const original = { ...updateInfo };
+  for (const change of [
+    { signature: undefined }, { releaseNotes: "Changed" }, { tag: "v1.0.2" },
+    releaseInfo("1.0.1", await installerHash(require.resolve("../Windows/updates")), original.releaseNotes),
+    { files: [{ ...original.files[0], isAdminRightsRequired: true }] }
+  ]) {
+    Object.assign(updateInfo, original, change);
+    await updates.check();
+    assert.equal(updates.status.state, "error");
+    assert.equal(updater.downloads, 0);
+  }
+  Object.assign(updateInfo, original);
+  await updates.check();
+  assert.equal(updater.downloads, 1);
+  updater.installerPath = require.resolve("../Windows/updates");
+  assert.equal(await updates.install(() => false), false);
+  assert.equal(updater.restarts, 0);
+  assert.equal(updates.status.state, "error");
+});
+
+test("a verified update waits for a single restart even if recording starts during verification", async () => {
+  const { updater, updates } = await updateFixture();
+  await updates.check();
+  assert.equal(updater.autoDownload, false);
   assert.equal(updater.autoInstallOnAppQuit, false);
-  assert.equal(updates.install(true), false);
-  await updates.check(); // The next scheduled check must leave the download ready.
-  assert.equal(restarts, 0);
-  assert.equal(updates.install(false), true);
-  assert.equal(updates.install(false), false);
-  assert.equal(restarts, 1);
+  assert.equal(await updates.install(() => true), false);
+  let busy = false;
+  const pending = updates.install(() => busy);
+  busy = true;
+  assert.equal(await pending, false);
+  await updates.check();
+  assert.equal(updater.downloads, 1);
+  assert.equal(updater.restarts, 0);
+  assert.equal(await updates.install(() => false), true);
+  assert.equal(await updates.install(() => false), false);
+  assert.equal(updater.restarts, 1);
 });
 
 test("only a standalone left or right Control tap redirects a dictation", () => {

@@ -59,6 +59,7 @@
       "package.json",
       "main.js",
       "updates.js",
+      "release.js",
       "preload.js",
       "assets/**",
       "!node_modules/koffi/{doc,lib,cnoke.cjs,**/CMakeLists.txt,**/README.md,**/*.{h,hh,inc,S,asm,def}}",

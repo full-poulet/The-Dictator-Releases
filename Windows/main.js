@@ -541,7 +541,7 @@ ipcMain.handle("check-for-updates", ({ sender }) => {
 
 ipcMain.handle("quit-and-install-update", ({ sender }) => {
   if (sender !== mainWindow?.webContents || !updates) return false;
-  return updates.install(recordings.isBusy());
+  return updates.install(recordings.isBusy);
 });
 
 app.whenReady().then(async () => {

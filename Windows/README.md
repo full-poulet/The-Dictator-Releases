@@ -74,7 +74,7 @@ Files stay out of transcript history. You can change or clear shortcuts in **Sho
 
 If you're on 0.2.10, choose **Quit The Dictator** from the tray and run the new installer once. Upgrading in place keeps your settings and history. Uninstalling removes app data.
 
-Starting with 0.2.11, the installed x64 app checks GitHub Releases at launch and every six hours. You can also use **Preferences → Check for updates** or the tray menu. New versions download in the background. Click **Update available** to read what changed. Finish any recordings, save any partial audio and choose **Restart and install** when you're ready.
+Starting with 0.2.11, the installed x64 app checks GitHub Releases at launch and every six hours. You can also use **Preferences → Check for updates** or the tray menu. Before downloading a new version in the background, the app verifies the signature on the version, filename, SHA-512 checksum and release notes. It checks the installer again before restart. This protects in-app updates. The first installer still needs a trusted source and may show an unknown publisher warning. Click **Update available** to read what changed. Finish any recordings, save any partial audio and choose **Restart and install** when you're ready.
 
 ## Build Windows app artifacts
 For Windows packaging:
@@ -93,9 +93,13 @@ To prepare a GitHub release, set the version in the Windows package and write a 
 npm run dist:win:update
 ```
 
-The build does not upload anything. Create a draft tagged `v<version>` from the matching source commit. Attach `dist/The-Dictator-Setup-<version>-x64.exe` and `dist/latest.yml` from the same build, along with the [corresponding library sources](../licenses/README.txt). Verify the installer and its SHA-512 against the metadata before publishing as the latest stable release. The updater downloads the full installer.
+The build stays local. Its unsigned `latest.yml` cannot authorize an update.
 
-If you distribute a fork, change the GitHub owner and repository in `Windows/package.json` before building. Otherwise your fork will check for updates from The Dictator's official release channel.
+1. Test the exact installer and check its hash against the build output. On a trusted machine, use the matching reviewed source and run `node build/sign-update.js <directory-containing-installer>` from `Windows`. Supply the base64 PKCS#8 Ed25519 key on standard input from a secret manager. Keep it out of GitHub, build machines, logs and command arguments.
+2. The signing command checks the key against the public key in `release.js` and writes signed metadata to `latest.yml` beside the installer. This signature is separate from Windows Authenticode.
+3. Create a draft tagged `v<version>` from the matching source commit. Attach the tested x64 installer, signed `latest.yml` and [corresponding library sources](../licenses/README.txt). Verify the draft assets against the signed files before publishing. Published assets are locked. Use a higher version for corrections.
+
+If you distribute a fork, replace the public key in `Windows/release.js` and change the GitHub owner and repository in `Windows/package.json` before building. Otherwise your fork will check for updates from The Dictator's official release channel.
 
 Clean, shareable installer (outputs a single `dist/*.exe` file):
 ```bash
