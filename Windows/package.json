@@ -1,0 +1,119 @@
+{
+  "name": "the-dictator",
+  "version": "0.2.11",
+  "productName": "The Dictator",
+  "description": "Minimal Windows desktop dictation tool with local offline and OpenAI speech-to-text.",
+  "author": {
+    "name": "The Dictator"
+  },
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "nodemon --watch . --watch ../recording --watch ../ui --ext js,html,css,json --ignore node_modules --exec \"electron .\"",
+    "start:once": "electron .",
+    "check": "node ../scripts/check.js",
+    "clean": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Remove-Item -Recurse -Force dist,out,.tmp_asar_check_* -ErrorAction SilentlyContinue\"",
+    "clean:deps": "cmd /c \"if exist node_modules rmdir /s /q node_modules\"",
+    "clean:all": "npm run clean && npm run clean:deps",
+    "pack:win": "electron-builder --win dir --x64",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:win:update": "electron-builder --win nsis --x64 --publish never",
+    "dist:win:slim": "npm run dist:win && node -e \"const fs=require('fs');fs.rmSync('dist/win-unpacked',{recursive:true,force:true});\"",
+    "dist:win:share": "npm run dist:win && node -e \"const fs=require('fs');const p=require('path');fs.rmSync('dist/win-unpacked',{recursive:true,force:true});for(const f of ['latest.yml','builder-debug.yml'])fs.rmSync(p.join('dist',f),{force:true});for(const f of fs.readdirSync('dist',{withFileTypes:true}))if(f.isFile()&&f.name.endsWith('.blockmap'))fs.rmSync(p.join('dist',f.name),{force:true});\"",
+    "dist:win:arm64": "electron-builder --win nsis --arm64 --publish never",
+    "dist:win:both": "electron-builder --win nsis --x64 --arm64 --publish never",
+    "test": "node --test ../test/recording.test.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "koffi": "3.5.1",
+    "sherpa-onnx-node": "^2.0.4",
+    "uiohook-napi": "^1.5.5",
+    "wasm-media-encoders": "0.7.0"
+  },
+  "build": {
+    "appId": "com.the.dictator.app",
+    "productName": "The Dictator",
+    "icon": "build/icon.ico",
+    "npmRebuild": false,
+    "electronLanguages": [
+      "en-US"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/koffi/**",
+      "node_modules/@koromix/koffi-win32-*/**",
+      "node_modules/sherpa-onnx-*/**",
+      "node_modules/uiohook-napi/prebuilds/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "package.json",
+      "main.js",
+      "updates.js",
+      "preload.js",
+      "assets/**",
+      "!node_modules/koffi/{doc,lib,cnoke.cjs,**/CMakeLists.txt,**/README.md,**/*.{h,hh,inc,S,asm,def}}",
+      "!node_modules/@koromix/koffi-win32-*/**/*.lib"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "full-poulet",
+      "repo": "The-Dictator-Releases",
+      "releaseType": "draft"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signExecutable": false
+    },
+    "nsis": {
+      "artifactName": "The-Dictator-Setup-${version}-${arch}.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "menuCategory": true,
+      "shortcutName": "The Dictator",
+      "differentialPackage": false,
+      "deleteAppDataOnUninstall": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "extraResources": [
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "../licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "../ui",
+        "to": "ui"
+      },
+      {
+        "from": "../recording",
+        "to": "recording"
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "semver@7": "^7.8.6",
+    "tar@7": "^8.1.9"
+  }
+}

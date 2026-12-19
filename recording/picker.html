@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'" />
+    <title>Record screen</title>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="./picker.css" />
+  </head>
+  <body>
+    <header>
+      <span class="chip"><svg aria-hidden="true"><use href="../ui/icons.svg#screen"/></svg></span>
+      <h1>Record screen</h1>
+      <p>Choose one or more screens. Stop with the same shortcut or the tray menu.</p>
+    </header>
+    <main>
+      <div id="screens" role="group" aria-label="Screens"></div>
+      <div id="notice" role="status">
+        <p id="message">Looking for screens…</p>
+        <button id="permission" hidden>Open System Settings</button>
+        <button id="retry" hidden>Try again</button>
+      </div>
+    </main>
+    <div class="sound">
+      <label for="mic"><svg aria-hidden="true"><use href="../ui/icons.svg#speech"/></svg>Microphone</label>
+      <select id="mic">
+        <option value="">System default</option>
+        <option value="off">Off</option>
+      </select>
+      <label id="systemLabel">
+        <input id="system" type="checkbox" />
+        System audio
+      </label>
+    </div>
+    <footer>
+      <span id="summary" role="status"></span>
+      <button class="plain" id="cancel">Cancel</button>
+      <button class="primary" id="start" disabled>Start recording</button>
+    </footer>
+    <section id="monitor" aria-label="Recording controls">
+      <div class="picture">
+        <video id="preview" muted autoplay playsinline aria-label="Live recording preview"></video>
+        <img id="previewImage" alt="Live recording preview" hidden />
+        <span id="pausedNotice" role="status" hidden>Recording paused</span>
+      </div>
+      <div class="channel">
+        <label for="micGain"><svg aria-hidden="true"><use href="../ui/icons.svg#speech"/></svg>Microphone</label>
+        <input id="micGain" type="range" min="0" max="100" value="100" />
+        <span></span>
+        <div class="meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="channel">
+        <label for="systemGain"><svg aria-hidden="true"><use href="../ui/icons.svg#sound"/></svg>System audio</label>
+        <input id="systemGain" type="range" min="0" max="100" value="100" />
+        <span></span>
+        <div class="meter" aria-hidden="true"><i></i></div>
+      </div>
+      <footer>
+        <time id="elapsed" aria-label="Recording time">00:00</time>
+        <button class="plain" id="hide" title="Hide recording controls">Hide</button>
+        <button class="plain" id="pause"><svg aria-hidden="true"><use href="../ui/icons.svg#pause"/></svg><span>Pause</span></button>
+        <button class="danger" id="stop">Stop</button>
+      </footer>
+    </section>
+    <script src="./codec.js"></script>
+    <script src="./compositor.js"></script>
+    <script src="./picker.js"></script>
+  </body>
+</html>

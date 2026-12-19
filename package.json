@@ -1,0 +1,76 @@
+{
+  "name": "the-dictator",
+  "version": "0.2.11",
+  "productName": "The Dictator",
+  "description": "Minimal desktop dictation tool with local offline and OpenAI speech-to-text.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "nodemon --watch . --ext js,html,css,json --ignore node_modules --ignore work --ignore Windows --exec \"electron .\"",
+    "start:once": "electron .",
+    "build:native": "node ./scripts/build-native-mac.js",
+    "check": "node ./scripts/check.js",
+    "pack:mac": "npm run build:native && electron-builder --mac dir",
+    "dist:mac": "npm run build:native && electron-builder --mac dmg zip",
+    "test": "node --test ./test/recording.test.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "nodemon": "^3.1.14"
+  },
+  "build": {
+    "appId": "com.the.dictator.app",
+    "productName": "The Dictator",
+    "npmRebuild": false,
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/sherpa-onnx-*/**",
+      "recording/localTranscriberWorker.js",
+      "recording/silero_vad.onnx",
+      "node_modules/uiohook-napi/prebuilds/**",
+      "native/macos/build/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "*.js",
+      "ui/**",
+      "assets/**",
+      "recording/**",
+      "native/macos/build/**",
+      "build/icon.icns"
+    ],
+    "extraResources": [
+      { "from": "LICENSE", "to": "LICENSE.txt" },
+      { "from": "licenses", "to": "licenses" }
+    ],
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Record your voice for dictation and recordings.",
+        "NSAudioCaptureUsageDescription": "Include system audio in a screen recording. You can turn it off before recording."
+      }
+    }
+  },
+  "dependencies": {
+    "sherpa-onnx-node": "^2.0.4",
+    "uiohook-napi": "^1.5.5",
+    "wasm-media-encoders": "0.7.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "semver@7": "^7.8.6",
+    "tar@7": "^8.1.9"
+  }
+}

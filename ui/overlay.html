@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Dictation Overlay</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <main hidden>
+    <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="badge"><svg aria-hidden="true"><use href="icons.svg#check"/></svg></div>
+    <div role="status"><strong id="overlayLabel"></strong><small></small></div>
+    <time hidden></time>
+    <button id="pause" hidden aria-label="Pause recording" title="Pause recording"><svg aria-hidden="true"><use href="icons.svg#pause"/></svg></button>
+    <button id="dismiss" hidden aria-label="Hide copy options" title="Hide copy options"><svg aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+    <div class="copy-actions" role="group" aria-label="Copy result" hidden></div>
+  </main>
+  <script src="copyActions.js"></script>
+  <script src="../recording/overlay.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+/* Shared setting rows and confirmation dialogs. */
+.intro { margin: 0 0 23px; max-width: 77ch; }
+.toolbar + .intro, .provider + div .intro { margin-top: 17px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.field { padding-block: 19px; font-weight: 610; }
+.field:not([hidden]) + .field { border-top: 1px solid var(--edge); }
+.field small {
+  display: block;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 460;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+#updateNotes { margin-top: 12px; padding: 12px 14px; background: var(--action); border-radius: 10px; font-size: 13px; font-weight: 460; white-space: pre-line; overflow-wrap: anywhere; }
+.field input:not([type=checkbox]), .field select {
+  width: 52%;
+  font-weight: 450;
+  text-overflow: ellipsis;
+}
+.field .link { margin: 7px 0 0 -5px; }
+.notice {
+  padding: 13px 15px;
+  color: var(--red);
+  background: #fc578413;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.tip { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; margin-top: 19px; }
+.tip svg { color: var(--iris); }
+dialog {
+  width: min(415px, 80vw);
+  padding: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 16px 54px #11103344;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+}
+dialog::backdrop { background: #10102e63; }
+dialog p { margin-block: 10px 22px; }
+.dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* Speech and AI writing. */
+.provider { display: inline-flex; padding: 4px; gap: 2px; background: var(--side); border: 1px solid var(--edge); border-radius: 12px; }
+.provider button { padding: 8px 19px; color: var(--secondary); border-radius: 8px; }
+.provider button[aria-pressed=true] { color: var(--iris); background: var(--paper); box-shadow: 0 1px 5px #10095820; }
+.model-panel, .key-panel, .destination {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+}
+.model-panel { background: linear-gradient(148deg, var(--action), var(--paper)); }
+.model-head { display: flex; align-items: center; gap: 10px; }
+#modelState, #keyState { margin-left: auto; color: var(--secondary); font-size: 13px; font-weight: 590; }
+#modelState.ready, #keyState.ready { color: var(--green); }
+#localModel { width: 100%; margin: 16px 0 8px; font-weight: 550; }
+.model-panel p, #modelSize, .key-panel p { color: var(--secondary); font-size: 13px; }
+.model-panel .row { margin-top: 16px; }
+#modelSize { flex: 1; }
+progress { width: 100%; height: 8px; margin-top: 12px; accent-color: #6b58ef; }
+.key-panel { background: var(--action); }
+.key-form { display: flex; gap: 9px; margin-block: 14px 10px; }
+.key-form input { flex: 1; }
+
+/* File destinations. The tail of a long path identifies the chosen folder. */
+#recordings > h2 { font-size: 19px; }
+#recordings .intro { margin: 6px 0 16px; }
+.outputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+.outputs label { display: grid; gap: 7px; font-weight: 620; }
+.outputs select { width: 100%; font-weight: 490; }
+#nextTake { color: var(--secondary); background: var(--side); margin: -6px 0 14px; }
+fieldset { margin: 0; padding: 0; border: 0; }
+.destination + .destination { margin-top: 16px; }
+.destination h2, .key-panel h2, .model-panel h2 { font-size: 17px; }
+.destination h2 { display: flex; gap: 11px; align-items: center; }
+.destination select { font-size: 13px; font-weight: 540; }
+.destination .row { gap: 8px; }
+.destination .field-name { font-size: 13px; font-weight: 560; color: var(--secondary); }
+.folder-actions { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.open-folder {
+  flex: 1;
+  padding: 9px 10px;
+  background: var(--action);
+  border: 1px solid var(--edge);
+  font-size: 13px;
+  font-weight: 470;
+}
+.open-folder svg { color: var(--iris); }
+.open-folder span { flex: 1; direction: rtl; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; text-align: left; }
+#recordings p:not(.notice) { max-width: 73ch; }
+label:has(> #audioFormat) { display: flex; gap: 10px; align-items: center; }
+#recordingOptions select { max-width: 100%; }
+
+/* Keyboard controls. */
+#keys { border-block: 1px solid var(--edge); margin-bottom: 18px; }
+#keys .row, .guide { padding-block: 12px; }
+#keys .row + .row, .guide + .guide { border-top: 1px solid var(--edge); }
+#keys label { display: flex; gap: 11px; align-items: center; font-weight: 590; }
+#keys svg { color: var(--iris); }
+.shortcut { display: flex; width: min(54%, 280px); align-items: center; position: relative; }
+.shortcut-input { width: 100%; padding-right: 37px; cursor: pointer; background: var(--action); font-weight: 550; }
+.shortcut-input.listening { background: var(--paper); outline: 2px solid var(--iris); }
+.shortcut-clear { position: absolute; right: 4px; height: 30px; width: 30px; }
+#keys .shortcut-clear svg { width: 16px; color: var(--secondary); }
+#shortcutNotice { margin-bottom: 17px; }
+#shortcuts h2 { margin-block: 22px 4px; font-size: 17px; }
+.guide { color: var(--secondary); font-size: 13px; }
+kbd { background: var(--action); border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 6px; padding: 3px 7px; color: var(--ink); font: inherit; font-weight: 600; }
+
+/* System options. */
+.app-info { display: flex; gap: 13px; align-items: center; padding-bottom: 22px; border-bottom: 1px solid var(--edge); }
+.app-info img { width: 50px; }
+.app-info p { font-size: 13px; }
+#startOnLogin {
+  appearance: none;
+  margin: 0;
+  padding: 3px;
+  cursor: pointer;
+  width: 42px;
+  background: #82859c;
+  border-radius: 16px;
+  border: 0;
+}
+#startOnLogin::after { content: ""; display: block; background: white; width: 18px; height: 18px; border-radius: 50%; transition: transform .14s; }
+#startOnLogin:checked { background: #6653e6; }
+#startOnLogin:checked::after { transform: translateX(18px); }
+
+@media (max-height: 675px) {
+  .model-panel, .key-panel, .destination { padding: 15px; }
+  .intro { margin-bottom: 15px; }
+  .field { padding-block: 12px; }
+  #keys .row, .guide { padding-block: 8px; }
+  #shortcuts h2 { margin-top: 12px; }
+  .tip { margin-top: 13px; }
+  .folder-actions { margin-top: 9px; }
+}

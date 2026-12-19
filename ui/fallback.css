@@ -1,0 +1,14 @@
+body {
+  height: 100vh;
+  padding: 15px 18px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 13px;
+}
+header, footer { display: flex; align-items: center; gap: 9px; }
+header { -webkit-app-region: drag; justify-content: center; }
+header img { width: 26px; }
+h1 { font-size: 18px; }
+textarea { resize: none; background: var(--action); padding: 12px 14px; font-size: 15px; line-height: 1.55; }
+#status { flex: 1; color: var(--secondary); font-size: 12.5px; }
+#copyButton svg { width: 16px; height: 16px; }

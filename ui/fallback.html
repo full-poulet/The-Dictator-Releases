@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Transcript</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="fallback.css">
+</head>
+<body>
+  <header><img src="mark.png" alt=""><h1>Transcript</h1></header>
+  <textarea id="transcript" readonly aria-label="Captured text" placeholder="Waiting for text…"></textarea>
+  <footer>
+    <span id="status" role="status"></span>
+    <button id="closeButton" class="plain">Close</button>
+    <button id="copyButton" class="primary">
+      <svg aria-hidden="true"><use href="icons.svg#copy"/></svg>Copy
+    </button>
+  </footer>
+  <script src="fallback.js"></script>
+</body>
+</html>

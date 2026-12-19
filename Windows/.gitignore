@@ -1,0 +1,9 @@
+node_modules/
+dist/
+out/
+.tmp_asar_check_*/
+*.log
+*.app/
+.DS_Store
+._*
+Thumbs.db

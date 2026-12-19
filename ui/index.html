@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>The Dictator</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <aside>
+    <div class="brand"><img src="mark.png" alt="">The Dictator</div>
+    <nav aria-label="The Dictator">
+      <button data-page="studio" aria-current="page"><svg aria-hidden="true"><use href="icons.svg#wave"/></svg>Studio</button>
+      <button data-page="transcripts"><svg aria-hidden="true"><use href="icons.svg#history"/></svg>Transcripts</button>
+      <h2>Settings</h2>
+      <button data-page="speech"><svg aria-hidden="true"><use href="icons.svg#speech"/></svg>Speech</button>
+      <button data-page="recordings"><svg aria-hidden="true"><use href="icons.svg#folder"/></svg>Recordings</button>
+      <button data-page="shortcuts"><svg aria-hidden="true"><use href="icons.svg#command"/></svg>Shortcuts</button>
+      <button data-page="writing"><svg aria-hidden="true"><use href="icons.svg#spark"/></svg>AI writing</button>
+      <button data-page="preferences"><svg aria-hidden="true"><use href="icons.svg#sliders"/></svg>Preferences</button>
+    </nav>
+    <button id="engine" data-page="speech">
+      <i></i><span id="providerName">Speech</span>
+      <small id="modelName">Loading…</small><svg aria-hidden="true"><use href="icons.svg#right"/></svg>
+    </button>
+  </aside>
+  <main>
+    <header>
+      <h1 tabindex="-1">Studio</h1>
+      <button id="updateBadge" data-page="preferences" hidden><svg aria-hidden="true"><use href="icons.svg#download"/></svg>Update available</button>
+      <button data-page="studio" id="backToTake" hidden><svg aria-hidden="true"><use href="icons.svg#wave"/></svg>Show controls</button>
+      <label class="device"><svg aria-hidden="true"><use href="icons.svg#speech"/></svg>
+        <select aria-label="Microphone" id="microphone"><option value="">System microphone</option></select><svg aria-hidden="true"><use href="icons.svg#down"/></svg>
+      </label>
+    </header>
+    <div id="pages">
+      <section id="studio" aria-label="Studio">
+        <div class="stage">
+          <div class="modes" role="group" aria-label="Dictation mode">
+            <button data-mode="dictation" aria-pressed="true"><svg aria-hidden="true"><use href="icons.svg#wave"/></svg>Dictation</button>
+            <button data-mode="email" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#email"/></svg>Email</button>
+            <button data-mode="general" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#spark"/></svg>Ask AI</button>
+          </div>
+          <button class="record" id="record" disabled aria-labelledby="recordLabel" aria-describedby="recordHint">
+            <span><svg aria-hidden="true"><use href="icons.svg#mic"/></svg></span>
+            <strong id="recordLabel">Start dictation</strong>
+          </button>
+          <div id="recordHint"></div>
+        </div>
+        <div class="actions">
+          <button id="voiceNote" disabled><svg aria-hidden="true"><use href="icons.svg#note"/></svg><span>Voice note</span><small id="noteFormat"></small></button>
+          <button id="pause" hidden><svg aria-hidden="true"><use href="icons.svg#pause"/></svg><span>Pause recording</span></button>
+          <button id="recordVideo" disabled><svg aria-hidden="true"><use href="icons.svg#screen"/></svg><span>Record screen</span><small id="videoHint"></small></button>
+        </div>
+        <div id="lastResult" hidden>
+          <div><strong id="resultName"></strong><small id="resultDescription" role="status"></small></div>
+          <div class="copy-actions" role="group" aria-label="Copy last result"></div>
+          <button id="forgetResult" aria-label="Dismiss last result" title="Dismiss last result"><svg aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+        </div>
+        <div class="heading"><h2>Recent transcripts</h2><button class="link" data-page="transcripts">View all <svg aria-hidden="true"><use href="icons.svg#right"/></svg></button></div>
+        <div id="recent"></div>
+      </section>
+
+      <section id="transcripts" aria-label="Transcripts" hidden>
+        <div class="toolbar">
+          <label class="search"><svg aria-hidden="true"><use href="icons.svg#search"/></svg><input type="search" id="search" placeholder="Search transcripts" aria-label="Search transcripts"></label>
+          <button id="clearTranscriptHistory" class="plain">Clear history…</button>
+        </div>
+        <p class="intro">Your last five dictations stay on this device. For Email and Ask AI, these are your original words.</p>
+        <div id="historyList"></div>
+      </section>
+
+      <section id="speech" aria-label="Speech" hidden>
+        <div class="provider" role="group" aria-label="Transcription provider">
+          <button id="providerLocal" aria-pressed="true"><svg aria-hidden="true"><use href="icons.svg#cpu"/></svg>On device</button>
+          <button id="providerOpenAI" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#cloud"/></svg>OpenAI</button>
+        </div>
+        <div id="localPanel">
+          <p class="intro">Dictate offline after downloading a model. Your voice stays on this device.</p>
+          <div class="model-panel">
+            <div class="model-head">
+              <span class="chip"><svg aria-hidden="true"><use href="icons.svg#wave"/></svg></span>
+              <h2>Speech model</h2>
+              <span id="modelState"></span>
+            </div>
+            <select id="localModel" aria-label="On-device speech model"></select>
+            <p id="modelDescription"></p>
+            <progress id="downloadProgress" max="100" hidden aria-label="Model download"></progress>
+            <div class="row">
+              <span id="modelSize"></span>
+              <button id="downloadLocalModel" class="primary" hidden><svg aria-hidden="true"><use href="icons.svg#download"/></svg><span>Download model</span></button>
+              <button id="cancelLocalModelDownload" class="plain" hidden>Cancel</button>
+              <button id="deleteLocalModel" class="plain" hidden>Delete model…</button>
+            </div>
+          </div>
+          <label class="row field" id="localLanguageField">Spoken language
+            <select id="localLanguage">
+              <option value="">Auto-detect</option>
+              <option value="de">German / Swiss German</option>
+              <option value="en">English</option>
+              <option value="fr">French</option>
+              <option value="it">Italian</option>
+            </select>
+          </label>
+        </div>
+        <div id="openAIPanel" hidden>
+          <p class="intro">OpenAI receives audio when you request a transcript. Voice notes and screen recordings stay on your device.</p>
+          <label class="row field">Transcription model<select id="model"></select></label>
+          <div class="row field"><span id="keySummary"></span><button class="plain" data-page="writing">Manage API key <svg aria-hidden="true"><use href="icons.svg#right"/></svg></button></div>
+        </div>
+        <p class="notice" id="speechNotice" role="status" hidden></p>
+      </section>
+
+      <section id="recordings" aria-label="Recordings" hidden>
+        <h2>After Stop</h2>
+        <p class="intro">Shortcuts paste into the app where you started. Studio and voice notes copy to the clipboard. Choose another format from the result panel.</p>
+        <div class="outputs">
+          <label>Dictation<select id="dictationOutput" disabled>
+            <option value="text">Text</option>
+            <option value="file">Audio file</option>
+            <option value="path">Full audio path</option>
+          </select></label>
+          <label>Screen recording<select id="videoCopy" disabled>
+            <option value="path">Full video path</option>
+            <option value="file">Video file</option>
+          </select></label>
+          <label>Voice notes<select id="audioCopy" disabled>
+            <option value="path">Full audio path</option>
+            <option value="file">Audio file</option>
+          </select></label>
+        </div>
+        <p class="notice" id="nextTake" hidden>Changes apply to your next recording. Finish this one to change folders.</p>
+        <fieldset id="recordingOptions" disabled aria-label="Recording folders and audio format"></fieldset>
+        <p class="tip"><svg aria-hidden="true"><use href="icons.svg#copy"/></svg><span>A full path includes the folder, file name and extension. Text dictation saves audio only if you choose a file or path.</span></p>
+      </section>
+
+      <section id="shortcuts" aria-label="Shortcuts" hidden>
+        <p class="intro">Select a field and press the new keys. Press Esc to keep the current shortcut.</p>
+        <div id="keys"></div>
+        <p class="notice" id="shortcutNotice" role="alert" hidden></p>
+        <h2>While dictating</h2>
+        <div class="row guide"><span>Save the entire take as a voice note</span><kbd>Ctrl</kbd></div>
+        <div class="row guide"><span>Discard a voice recording</span><span><kbd>Esc</kbd> then <kbd>Enter</kbd></span></div>
+        <p class="tip"><svg aria-hidden="true"><use href="icons.svg#wave"/></svg><span>Press the shortcut again to stop. To discard a video, open The Dictator in the <span class="trayName">menu bar</span>.</span></p>
+      </section>
+
+      <section id="writing" aria-label="AI writing" hidden>
+        <p class="intro">Email turns your words into a draft. Ask AI follows a spoken instruction. Both send the transcript to OpenAI, even with on-device speech.</p>
+        <div class="key-panel">
+          <div class="row"><h2>OpenAI API key</h2><span id="keyState"></span></div>
+          <form class="key-form" autocomplete="off">
+            <input type="password" id="apiKey" aria-label="OpenAI API key" placeholder="Enter your API key" required>
+            <button class="primary" id="saveApiKey">Save</button>
+            <button type="button" class="plain" id="clearApiKey" hidden>Remove…</button>
+          </form>
+          <p>The key is stored locally. Plain on-device dictation works without one.</p>
+        </div>
+        <label class="row field">Email sender name
+          <input id="emailSenderName" placeholder="Your name" maxlength="120" autocomplete="off">
+        </label>
+        <label class="row field">Email model<input id="emailModel" list="writingModels" spellcheck="false" autocomplete="off"></label>
+        <label class="row field">Ask AI model<input id="generalModel" list="writingModels" spellcheck="false" autocomplete="off"></label>
+        <datalist id="writingModels"></datalist>
+      </section>
+
+      <section id="preferences" aria-label="Preferences" hidden>
+        <div class="app-info"><img src="mark.png" alt=""><div><h2>The Dictator</h2><p id="version"></p></div></div>
+        <div class="field" id="updatePanel" hidden>
+          <div class="row">
+            <span>Windows updates<small id="updateStatusMessage" role="status"></small></span>
+            <button id="checkForUpdates" class="plain">Check for updates</button>
+            <button id="installUpdateNow" class="primary" hidden>Restart and install</button>
+          </div>
+          <p id="updateNotes" hidden></p>
+        </div>
+        <label class="row field">
+          <span>Open at login<small>Start quietly in the <span class="trayName">menu bar</span>.</small></span>
+          <input type="checkbox" role="switch" id="startOnLogin">
+        </label>
+        <p id="startOnLoginHint" class="notice" hidden>Approve The Dictator in System Settings → General → Login Items.</p>
+        <div class="row field">
+          <span>Microphone<small id="micStatus">Check the selected microphone without saving a recording.</small></span>
+          <button class="plain" id="testMic">Check access</button>
+        </div>
+        <button class="link" id="openMicrophoneSettings" hidden>Microphone settings <svg aria-hidden="true"><use href="icons.svg#right"/></svg></button>
+        <div id="accessibilityHelp" class="field" hidden>
+          <div class="row"><span>Accessibility<small id="accessibilityMessage">Allow auto-paste and the Control tap.</small></span>
+            <button class="plain" id="recheckAccessibility">Recheck</button>
+          </div>
+          <button class="link" id="openAccessibilitySettings">Open System Settings <svg aria-hidden="true"><use href="icons.svg#right"/></svg></button>
+        </div>
+      </section>
+    </div>
+    <div role="status" id="statusMessage" hidden></div>
+  </main>
+  <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmDetail">
+    <form method="dialog">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmDetail"></p>
+      <div class="dialog-actions">
+        <button class="plain" value="cancel" autofocus>Cancel</button>
+        <button class="danger" id="confirmClear" value="yes">Clear</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="../recording/pcmCapture.js"></script>
+  <script src="../recording/vadStream.js"></script>
+  <script src="../recording/shortcutFields.js"></script>
+  <script src="../recording/fileControls.js"></script>
+  <script src="../recording/dictation.js"></script>
+  <script src="renderer.js"></script>
+  <script src="copyActions.js"></script>
+  <script src="results.js"></script>
+  <script src="history.js"></script>
+  <script src="speech.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

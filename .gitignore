@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+*.log
+*.app/
+.DS_Store
+/work/
+native/macos/build/

@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --side: #f5f6fb;
+  --action: #f9f9fd;
+  --ink: #19192e;
+  --secondary: #5b5d73;
+  --weak: #6b6c80;
+  --edge: #e2e3ef;
+  --iris: #5945d4;
+  --iris-soft: #eae7ff;
+  --sky: #1966ba;
+  --pink: #b32166;
+  --red: #b92b49;
+  --green: #067359;
+  --hover: #6260aa12;
+  --shadow: 0 2px 5px #15144906;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171823;
+    --side: #12131e;
+    --action: #1f2030;
+    --ink: #f6f6ff;
+    --secondary: #bcbdd0;
+    --weak: #a8abc3;
+    --edge: #353649;
+    --iris: #b8afff;
+    --iris-soft: #38325b;
+    --sky: #78beff;
+    --pink: #ff90c8;
+    --red: #ff9caf;
+    --green: #66dfc3;
+    --hover: #adaaef15;
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Lato, sans-serif;
+  user-select: none;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 29px; letter-spacing: -.045em; font-weight: 730; line-height: 1.2; }
+h2 { font-size: 20px; letter-spacing: -.035em; font-weight: 690; }
+p { color: var(--secondary); line-height: 1.55; }
+b, strong { font-weight: 660; }
+svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+button, input, select, textarea, label, [tabindex] { -webkit-app-region: no-drag; }
+button, input, select, textarea {
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 8px 11px;
+  accent-color: #6353df;
+}
+button, select { cursor: pointer; }
+input, select, textarea { user-select: text; }
+input::placeholder { color: var(--weak); }
+button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  transition: background-color .13s, color .13s, box-shadow .13s;
+}
+:focus-visible { outline: 3px solid var(--iris); outline-offset: 2px; }
+button:not(:disabled):hover { background-color: var(--hover); }
+button:not(:disabled):active { filter: brightness(.92); }
+:is(button, select, input):disabled { cursor: default; opacity: .55; }
+.plain, .primary, .danger {
+  font-size: 13px;
+  padding: 8px 14px;
+  flex: none;
+  box-shadow: var(--shadow);
+}
+.plain { border: 1px solid var(--edge); background: var(--paper); }
+.primary, .primary:not(:disabled):hover { color: white; background-color: #5844d9; }
+.danger, .danger:not(:disabled):hover { color: white; background-color: #ba2646; }
+:is(.primary, .danger):not(:disabled):hover { filter: brightness(1.12); }
+.link { color: var(--iris); font-size: 13px; gap: 4px; padding: 5px; }
+.link svg { width: 14px; height: 14px; }
+.chip {
+  display: grid;
+  place-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  color: var(--iris);
+  background: var(--iris-soft);
+  border-radius: 10px;
+}
+.blue { color: var(--sky); background: #438bf321; }
+.pink { color: var(--pink); background: #fa59ab19; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* The same copy choices appear after Stop and in Studio. */
+.copy-actions { display: flex; gap: 5px; align-items: center; font-size: 13px; flex: none; }
+.copy-actions span { margin-right: 4px; color: var(--secondary); font-weight: 520; }
+.copy-actions button { padding: 7px 10px; border-radius: 8px; white-space: nowrap; }
+.copy-actions button[aria-disabled=true] { opacity: .55; pointer-events: none; }
